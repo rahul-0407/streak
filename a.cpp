@@ -2,19 +2,22 @@
 using namespace std;
 
 int main() {
-    int num, reversed = 0, remainder;
+    char ch;
 
-    cout << "Enter a number: ";
-    cin >> num;
+    cout << "Enter an alphabet: ";
+    cin >> ch;
 
-    while (num != 0) {
-        remainder = num % 10;            // Get the last digit
-        reversed = reversed * 10 + remainder;  // Add it to reversed number
-        num = num / 10;                  // Remove the last digit
+    // Convert to lowercase to handle both cases
+    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+            ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+            cout << ch << " is a vowel." << endl;
+        } else {
+            cout << ch << " is a consonant." << endl;
+        }
+    } else {
+        cout << "Invalid input! Please enter an alphabet." << endl;
     }
-
-    cout << "Reversed number: " << reversed << endl;
 
     return 0;
 }
- 
