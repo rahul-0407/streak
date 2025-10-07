@@ -2,17 +2,19 @@
 using namespace std;
 
 int main() {
-    int year;
+    int num, reversed = 0, remainder;
 
-    cout << "Enter a year: ";
-    cin >> year;
+    cout << "Enter a number: ";
+    cin >> num;
 
-    if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
-        cout << year << " is a leap year." << endl;
-    } 
-    else {
-        cout << year << " is not a leap year." << endl;
+    while (num != 0) {
+        remainder = num % 10;            // Get the last digit
+        reversed = reversed * 10 + remainder;  // Add it to reversed number
+        num = num / 10;                  // Remove the last digit
     }
+
+    cout << "Reversed number: " << reversed << endl;
 
     return 0;
 }
+ 
