@@ -2,21 +2,22 @@
 using namespace std;
 
 int main() {
-    int a, b, c;
+    int year;
 
-    cout << "Enter three numbers: ";
-    cin >> a >> b >> c;
+    cout << "Enter a year: ";
+    cin >> year;
 
-    if (a >= b) {
-        if (a >= c)
-            cout << "Largest number is: " << a << endl;
-        else
-            cout << "Largest number is: " << c << endl;
+    if (year % 4 == 0) {
+        if (year % 100 == 0) {
+            if (year % 400 == 0)
+                cout << year << " is a leap year." << endl;
+            else
+                cout << year << " is not a leap year." << endl;
+        } else {
+            cout << year << " is a leap year." << endl;
+        }
     } else {
-        if (b >= c)
-            cout << "Largest number is: " << b << endl;
-        else
-            cout << "Largest number is: " << c << endl;
+        cout << year << " is not a leap year." << endl;
     }
 
     return 0;
